@@ -151,8 +151,6 @@ All model classes are Lombok `@Data` POJOs with Maven `@Parameter` annotations a
 | `pom.xml` | Single-module Maven POM with `${revision}` CI-friendly versioning |
 | `.mvn/jvm.config` | JVM memory settings: `-Xms1024m -Xmx2048m` |
 | `.mvn/wrapper/` | Maven wrapper distribution |
-| `src/main/resources/epsilon_plugin_v1.xsd` | XML Schema for `executeConfiguration` goal's config files |
-| `src/main/bindings/SkipElementProperties.xjc` | JAXB binding customizations for XSD code generation |
 | `logback-test.xml` | SLF4J/Logback logging config for test execution |
 
 ## Development Environment
