@@ -5,11 +5,11 @@ Maven mojo `execute` and its parameter classes: the abstract base mojo, one prog
 | File | Purpose |
 | --- | --- |
 | `AbstractEpsilonMojo.java` | Base mojo `AbstractEpsilonMojo`: Maven parameters for project, repository, model lists. Field `log` wraps `getLog()` in `MavenLog`. Static block redirects `System.out` and `System.err` to SLF4J for every subclass. |
-| `Ecl.java` | `Ecl` extends `Eol`. Adds `exportMatchTrace` and `useMatchTrace`, both defaulting to `matchTrace`. |
-| `Egl.java` | `Egl` extends `Eol`. Adds `outputRoot`, defaulting to `${project.basedir}/target/generated-sources`. |
+| `Ecl.java` | `Ecl` extends `Eol`. Adds `exportMatchTrace` and `useMatchTrace`, both annotated `defaultValue = "matchTrace"`; the Java fields have no initializer. |
+| `Egl.java` | `Egl` extends `Eol`. Adds `outputRoot`, annotated `defaultValue = "${project.basedir}/target/generated-sources"`; the Java field has no initializer. |
 | `Egx.java` | `Egx` extends `Egl`. Builds `EgxExecutionContext` with `outputRoot` and `source`. No parameters of its own. |
 | `EmfModel.java` | `EmfModel` (Lombok `@Data`). Parameters `emf`, `name`, `uriMap`, and more. `toModelContext` builds `EmfModelContext`. `storeOnDisposal`, `expand` and `validateModel` are annotated `defaultValue="true"`, but the Java field defaults are `false`. |
-| `Eml.java` | `Eml` extends `Etl`. Adds `useMatchTrace`, default `matchTrace`. |
+| `Eml.java` | `Eml` extends `Etl`. Adds `useMatchTrace`, annotated `defaultValue = "matchTrace"`; the Java field has no initializer. |
 | `Eol.java` | Base program class `Eol`: required `source`, `parameters` list. `toExecutionContext` builds `EolExecutionContext`. Subclasses override it. |
 | `EolProgramParameter.java` | Name/value pair `name` and `value` for a program parameter. |
 | `Etl.java` | `Etl` extends `Eol`. `exportTransformationTrace` is required by the annotation. |
